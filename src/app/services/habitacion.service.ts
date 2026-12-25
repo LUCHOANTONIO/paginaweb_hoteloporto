@@ -13,11 +13,18 @@ export class HabitacionService {
   //URL BACKEND
   private URL_API_BASE = environment.URL_API_BASE + "/habitaciones";
 
-  private getTodayStr() { return new Date().toISOString().split('T')[0]; }
+  private formatLocalDate(date: Date): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  private getTodayStr() { return this.formatLocalDate(new Date()); }
   private getTomorrowStr() {
     const d = new Date();
     d.setDate(d.getDate() + 1);
-    return d.toISOString().split('T')[0];
+    return this.formatLocalDate(d);
   }
 
   private searchDatesSubject = new BehaviorSubject<{ fechaIni: string, fechaFin: string }>({
